@@ -1,0 +1,129 @@
+:root {
+  --texto: #182b43;
+  --secundario: #43556c;
+  --borda: #cfd9e5;
+  --azul: #1858a8;
+}
+body { background: #edf2f7; color: var(--texto); font-family: Arial, sans-serif; font-size: 14px; }
+.container-fluid { max-width: 1680px; padding: 14px 26px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -.6px; margin: 0 0 4px; }
+h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+p { margin: 0 0 6px; }
+.subtitulo { color: var(--secundario); font-size: 13px; margin-bottom: 12px; }
+.situacao { display: flex; align-items: center; justify-content: space-between; gap: 18px; background: #fff8e6; border: 1px solid #dbc591; border-radius: 6px; padding: 8px 14px; margin-bottom: 10px; color: #553c0b; }
+.situacao p { margin: 3px 0 0; font-size: 13px; }
+.situacao details { max-width: 45%; font-size: 13px; }
+.situacao.recente { color: #13563e; background: #edf8f1; border-color: #9bc9ad; }
+summary { cursor: pointer; }
+summary:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #1858a8; outline-offset: 3px; }
+.layout-painel { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; align-items: start; }
+.conteudo { min-width: 0; }
+.barra-filtros { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; background: white; border: 1px solid var(--borda); border-radius: 8px; padding: 18px; }
+#titulo-controles { font-size: 17px; font-weight: 700; margin: 0 0 18px; }
+.controles { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+.controles > div { min-width: 0; }
+.controles .shiny-input-container { width: 100%; margin-bottom: 0; }
+.controles .checkbox { margin: 4px 0; }
+.controles .checkbox label { font-weight: 400; line-height: 1.5; }
+#cidades .shiny-options-group { display: grid; gap: 4px; }
+#cidades .checkbox { margin: 0; }
+#cidades .checkbox label { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 36px; padding: 6px 0; }
+#cidades input[type=checkbox] { position: static; float: none; width: 16px; height: 16px; margin: 0; align-self: center; }
+#cidades .checkbox label > span { min-width: 0; }
+.barra-filtros .irs { margin: 0 5px; }
+label { font-weight: 600; font-size: 13px; }
+.checkbox-inline { margin: 0 9px 3px 0 !important; padding-top: 5px; padding-bottom: 5px; font-weight: 400; }
+input[type=checkbox] { accent-color: var(--azul); }
+.selectize-input { min-height: 36px; border-color: #a9b8ca; box-shadow: none; }
+.irs--shiny .irs-bar { background: var(--azul); border-color: var(--azul); }
+.irs--shiny .irs-from, .irs--shiny .irs-to, .irs--shiny .irs-single { background: var(--azul); }
+.acoes { display: flex; flex-direction: column; align-items: stretch; gap: 12px; border-top: 1px solid #e3e9f0; padding-top: 16px; margin-top: 18px; }
+.acoes .shiny-input-container { width: 100%; margin: 0; }
+.acoes .checkbox { margin: 0; }
+.acoes .checkbox label { font-weight: 400; padding-top: 5px; padding-bottom: 5px; }
+.btn { border-radius: 4px; min-height: 36px; font-size: 13px; }
+.btn-primary { background: var(--azul); border-color: var(--azul); }
+.btn-primary:hover, .btn-primary:focus { background: #103e79; border-color: #103e79; }
+.btn-default { color: var(--texto); border-color: #a9b8ca; background: white; }
+.ajuda-filtros { font-size: 12px; color: var(--secundario); margin-top: 7px; }
+.ajuda-filtros p { padding-top: 6px; max-width: 950px; }
+.metricas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 18px; }
+.metrica { padding: 16px 20px; display: flex; flex-direction: column; gap: 5px; background: white; border: 1px solid var(--borda); border-top: 3px solid #7995b6; border-radius: 8px; }
+.metrica + .metrica { border-top-color: var(--azul); }
+.metrica strong { font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--texto); font-variant-numeric: tabular-nums; letter-spacing: -.7px; }
+.metrica-rotulo { font-size: 13px; font-weight: 600; color: var(--secundario); }
+.metrica br { display: none; }
+.metrica small { color: var(--secundario); font-size: 12px; }
+.cidade-legenda { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; column-gap: 8px; line-height: 1.4; }
+.simbolo { display: flex; align-items: center; justify-content: center; width: 18px; height: 22px; font-size: 19px; line-height: 1; }
+.cidade-nome { min-width: 0; }
+.nav-tabs { border-bottom: 1px solid #aabbd0; margin: 10px 0 12px; }
+.nav-tabs > li > a { color: #37526e; padding: 6px 16px; }
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover,
+.nav-tabs .nav-link.active { background: #edf2f7; color: #103e79; border-color: #aabbd0 #aabbd0 #edf2f7; font-weight: 700; }
+.grade-graficos { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.painel { min-width: 0; background: white; border: 1px solid var(--borda); border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; }
+.grade-graficos > .painel { margin-bottom: 0; }
+.cabecalho-grafico { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cabecalho-grafico h3 { flex: 1; min-width: 0; margin: 0; }
+.acoes-grafico { display: flex; flex-shrink: 0; align-items: center; gap: 3px; }
+.acoes-grafico bslib-tooltip { display: inline-flex; }
+.acao-grafico { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--secundario); font-size: 15px; text-decoration: none; }
+.acao-grafico:hover, .acao-grafico:focus-visible { background: #edf3fa; color: var(--azul); }
+.tooltip-grafico { --bs-tooltip-max-width: min(360px, calc(100vw - 24px)); }
+.tooltip-grafico .tooltip-inner { text-align: left; font-size: 12px; line-height: 1.5; padding: 10px 12px; }
+.controle-serie .shiny-input-container { width: auto; max-width: 100%; margin: 0 0 8px; }
+.controle-serie .checkbox { margin: 0; }
+.controle-serie .checkbox label { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; padding: 0; font-size: 12px; font-weight: 400; line-height: 1.5; }
+.controle-serie input[type=checkbox] { position: static; float: none; width: 16px; height: 16px; margin: 2px 0 0; }
+
+.shiny-plot-output { max-width: 100%; }
+.shiny-plot-output img { max-width: 100%; height: auto; }
+.detalhe { min-height: 36px; background: #edf3fa; color: #213d5f; border-radius: 4px; padding: 8px 10px; font-size: 12px; }
+.nota { font-size: 12px; line-height: 1.45; color: var(--secundario); margin: 5px 0 0; }
+.dados-tabela { overflow: auto; max-height: 480px; }
+.tabela-boletins { margin-top: 14px; max-height: 540px; border: 1px solid var(--borda); border-radius: 8px; scrollbar-gutter: stable; }
+.tabela-boletins:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+#tabela .table { width: 100%; min-width: 920px; margin: 0; border-collapse: separate; border-spacing: 0; color: var(--texto); font-size: 13px; font-variant-numeric: tabular-nums; }
+#tabela thead th { position: sticky; top: 0; z-index: 2; padding: 14px 16px; background: #edf3fa; color: #314a68; border: 0; border-bottom: 1px solid #bccbdb; font-size: 12px; font-weight: 700; line-height: 1.5; vertical-align: middle; box-shadow: none; }
+#tabela tbody td { padding: 12px 16px; background: white; border: 0; border-bottom: 1px solid #e5ebf2; line-height: 1.5; vertical-align: middle; white-space: nowrap; box-shadow: none; }
+#tabela tbody tr:nth-child(even) > td { background: #f7f9fc; }
+#tabela tbody tr:hover > td { background: #eaf2fc; }
+#tabela tbody tr:last-child > td { border-bottom: 0; }
+#tabela th:first-child, #tabela td:first-child { position: sticky; left: 0; min-width: 180px; }
+#tabela thead th:first-child { z-index: 3; }
+#tabela tbody td:first-child { z-index: 1; font-weight: 600; box-shadow: 1px 0 0 #e5ebf2; }
+#tabela tbody td:nth-child(2) { color: var(--secundario); font-family: Consolas, monospace; font-size: 12px; letter-spacing: .4px; }
+#tabela th:nth-child(3), #tabela th:nth-child(4) { min-width: 140px; }
+.formula-matematica { max-width: 100%; overflow-x: auto; padding: 6px 0; }
+pre { white-space: pre-wrap; font-size: 13px; }
+#aviso-conexao { display: none; position: fixed; z-index: 10000000; top: 16px; right: 16px; max-width: 540px; margin-left: 16px; padding: 18px; background: white; border: 2px solid #a64c15; border-radius: 6px; box-shadow: 0 5px 24px #182b4340; gap: 16px; align-items: center; }
+body:has(#shiny-disconnected-overlay) #aviso-conexao { display: flex; }
+@media (max-width: 1250px) {
+  .grade-graficos { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .layout-painel { grid-template-columns: 1fr; }
+  .barra-filtros { position: static; max-height: none; overflow: visible; }
+  .controles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .situacao { display: block; }
+  .situacao details { max-width: 100%; margin-top: 6px; }
+}
+@media (max-width: 600px) {
+  .container-fluid { padding: 14px 12px; }
+  h1 { font-size: 25px; }
+  .situacao { display: block; }
+  .situacao details { max-width: 100%; margin-top: 6px; }
+  .barra-filtros { padding: 12px; }
+  .controles { grid-template-columns: 1fr; }
+  .acoes { display: flex; align-items: stretch; gap: 10px; }
+  .acoes .shiny-input-container { width: 100%; }
+  .acoes .btn { min-height: 44px; }
+  .metricas { grid-template-columns: 1fr; }
+  .metrica { padding: 14px 16px; }
+  .metrica strong { font-size: 30px; }
+
+  .painel { padding: 10px; }
+  #aviso-conexao { flex-direction: column; align-items: stretch; }
+}

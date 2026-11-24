@@ -1,0 +1,20 @@
+Package: observacaoMetar
+Type: Shiny
+Title: Observações Meteorológicas METAR em Shiny
+Version: 0.1.0
+Encoding: UTF-8
+Imports:
+    bslib (>= 0.12.0),
+    dplyr (>= 1.1.0),
+    ggplot2,
+    grid,
+    jsonlite,
+    lubridate,
+    purrr,
+    readr,
+    shiny,
+    stringr,
+    tibble,
+    tidyr,
+    tidyverse,
+    vctrs

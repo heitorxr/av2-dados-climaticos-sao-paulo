@@ -1,0 +1,14 @@
+cache/
+dados/coletas/
+*.log
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.biblioteca/
+.env
+.env.*
+Rplots.pdf
+/qa/
+/CHECKPOINT_LEGIBILIDADE.md
+/painel_hermes.html
