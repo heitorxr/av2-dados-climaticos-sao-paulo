@@ -14,6 +14,16 @@ Os dados vêm de boletins METAR disponibilizados pela NOAA/AWC e pelo histórico
 
 Desenvolvido em **R**, com **Shiny, bslib, tidyverse e ggplot2**.
 
+## Execução
+
+Com as dependências declaradas em `DESCRIPTION` instaladas, execute na raiz do projeto:
+
+```r
+source("07_iniciar.R", encoding = "UTF-8")
+```
+
+O painel estará disponível em `http://127.0.0.1:7446`. A base inicial está incluída em `dados/entrada`; novas consultas exigem conexão com a internet.
+
 ## Trabalho anterior
 
 [AV1 — Visualização de dados](https://github.com/heitorxr/av1-visualizacao-simepar)

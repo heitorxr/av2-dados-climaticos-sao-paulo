@@ -4,8 +4,8 @@ pasta_modulo <- if (exists("raiz_global")) file.path(raiz_global, "R") else {
 }
 raiz_projeto <- dirname(dirname(pasta_modulo))
 # Mantém os mesmos cálculos testados em módulos próprios, sem depender da versão SIMEPAR.
-source(file.path(pasta_modulo, "estatistica.R"), local = TRUE, encoding = "UTF-8")
-source(file.path(pasta_modulo, "graficos.R"), local = TRUE, encoding = "UTF-8")
+source(file.path(pasta_modulo, "02_estatistica.R"), local = TRUE, encoding = "UTF-8")
+source(file.path(pasta_modulo, "03_graficos.R"), local = TRUE, encoding = "UTF-8")
 
 rotulos_av2[["umidade_pct"]] <- "Umidade relativa derivada (%)"
 
