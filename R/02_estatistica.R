@@ -1,7 +1,7 @@
 # Os filtros retornam novas tabelas; a coleta original não é modificada.
 recortar_dados <- function(dados, cidades, inicio, fim) {
   manter <- dados$estacao %in% cidades & dados$instante >= inicio & dados$instante <= fim
-  # Índices desconhecidos mantêm as linhas NA do contrato anterior.
+
   if (anyNA(manter)) return(vctrs::vec_slice(dados, which(manter | is.na(manter)) |>
     purrr::map_int(function(i) if (is.na(manter[i])) NA_integer_ else i)))
   dados |>

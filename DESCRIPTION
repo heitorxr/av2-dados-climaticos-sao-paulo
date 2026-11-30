@@ -16,5 +16,4 @@ Imports:
     stringr,
     tibble,
     tidyr,
-    tidyverse,
     vctrs

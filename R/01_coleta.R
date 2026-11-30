@@ -23,6 +23,13 @@ estacoes_globais <- function() {
   if (any(!vazio & (!is.finite(y) | is.na(y)))) stop("Numero invalido na resposta")
   y
 }
+calcular_umidade_relativa <- function(temperatura_c, ponto_orvalho_c) {
+  100 * exp(
+    17.625 * ponto_orvalho_c / (243.04 + ponto_orvalho_c) -
+      17.625 * temperatura_c / (243.04 + temperatura_c)
+  )
+}
+
 .global_normalizar <- function(ids, tempos, temp, dew, vento, fonte, metar) {
   if (anyNA(tempos)) stop("Data de observacao invalida")
   tibble::tibble(estacao_id = ids, observado_em = lubridate::with_tz(tempos, "UTC"),
@@ -33,7 +40,7 @@ estacoes_globais <- function() {
     dplyr::select(-aeroporto) |>
     dplyr::mutate(instante = lubridate::with_tz(observado_em, "America/Sao_Paulo"),
       datahora = format(instante, "%d/%m/%Y %H:%M"),
-      umidade_pct = 100 * exp(17.625 * ponto_orvalho_c / (243.04 + ponto_orvalho_c) - 17.625 * temperatura_c / (243.04 + temperatura_c))) |>
+      umidade_pct = calcular_umidade_relativa(temperatura_c, ponto_orvalho_c)) |>
     dplyr::select(dplyr::all_of(names(.global_vazio()))) |>
     as.data.frame()
 }
@@ -85,8 +92,10 @@ combinar_observacoes <- function(antigos, novos, conflitos = c("erro", "preserva
     dplyr::ungroup() |>
     dplyr::select(-.ordem)
   resultado <- dplyr::bind_rows(seguros, preservados) |>
-    dplyr::mutate(umidade_pct = dplyr::if_else(is.na(umidade_pct) & !is.na(temperatura_c) & !is.na(ponto_orvalho_c),
-      100 * exp(17.625 * ponto_orvalho_c / (243.04 + ponto_orvalho_c) - 17.625 * temperatura_c / (243.04 + temperatura_c)), umidade_pct)) |>
+    dplyr::mutate(umidade_pct = dplyr::if_else(
+      is.na(umidade_pct) & !is.na(temperatura_c) & !is.na(ponto_orvalho_c),
+      calcular_umidade_relativa(temperatura_c, ponto_orvalho_c),
+      umidade_pct)) |>
     dplyr::arrange(observado_em, estacao_id) |>
     dplyr::select(dplyr::all_of(names(.global_vazio()))) |>
     as.data.frame()
@@ -175,7 +184,7 @@ carregar_global <- function(raiz) {
       na = c("", "NA"), name_repair = "minimal", show_col_types = FALSE, progress = FALSE)
     for (nome in c("observado_em", "instante")) {
       if (!nome %in% names(d) || any(!grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", d[[nome]]))) stop("Timestamp inicial requer ISO UTC Z")
-      d[[nome]] <- as.POSIXct(d[[nome]], format = "%Y-%m-%dT%H:%M:%SZ", tz = if (nome == "observado_em") "UTC" else "UTC")
+      d[[nome]] <- as.POSIXct(d[[nome]], format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
       if (nome == "instante") attr(d[[nome]], "tzone") <- "America/Sao_Paulo"
     }
     d <- d |>

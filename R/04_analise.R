@@ -2,8 +2,6 @@ pasta_modulo <- if (exists("raiz_global")) file.path(raiz_global, "R") else {
   arquivos_fonte <- purrr::compact(purrr::map(as.list(sys.frames()), "ofile", .default = NULL))
   dirname(normalizePath(tail(arquivos_fonte, 1)[[1]], winslash = "/"))
 }
-raiz_projeto <- dirname(dirname(pasta_modulo))
-# Mantém os mesmos cálculos testados em módulos próprios, sem depender da versão SIMEPAR.
 source(file.path(pasta_modulo, "02_estatistica.R"), local = TRUE, encoding = "UTF-8")
 source(file.path(pasta_modulo, "03_graficos.R"), local = TRUE, encoding = "UTF-8")
 
@@ -63,7 +61,7 @@ preparar_serie_visual <- function(dados, variavel, diaria = TRUE) {
       n = length(x), .y = if (length(x)) mean(x) else NA_real_,
       minimo = if (length(x)) min(x) else NA_real_, maximo = if (length(x)) max(x) else NA_real_)
   })
-  # Mantém o erro anterior para a série diária sem linhas.
+
   if (!length(linhas)) stop("argument 1 is not a vector")
   z <- dplyr::bind_rows(linhas) |>
     dplyr::mutate(.x = as.numeric(.data$instante)) |>

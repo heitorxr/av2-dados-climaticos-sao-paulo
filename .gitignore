@@ -10,8 +10,9 @@ dados/coletas/
 .env.*
 Rplots.pdf
 /qa/
-/CHECKPOINT_LEGIBILIDADE.md
-/painel_hermes.html
+/*.html
+/*.md
+!/README.md
 /testes/
 /dados/brutos/
 /06_preparar_base.R
